@@ -92,7 +92,7 @@ The following subclasses of `NodeList` appear as properties of [`Statement`](Sta
 -------------------|----------------|-----------------------|------------------------------
 `nodes\lists\ExpressionList`|objects implementing `nodes\ScalarExpression`|Yes|Yes
 `nodes\lists\FromList`|instances of `nodes\range\FromElement`|Yes|Yes
-`nodes\lists\GroupByList`|objects implementing `nodes\ScalarExpression` or instances of `nodes\group\GroupByElement`|Yes|Yes
+`nodes\lists\GroupByList`|objects implementing `nodes\ScalarExpression` or `nodes\group\GroupByElement`|Yes|Yes
 `nodes\lists\LockList`|instances of `nodes\LockingElement`|Yes|Yes
 `nodes\lists\OrderByList`|instances of `nodes\OrderByElement`|Yes|Yes
 `nodes\lists\RowList`|instances of `nodes\expressions\RowExpression`|Yes|Yes
