@@ -4,7 +4,7 @@
 
 ## Common `Node` API
 
-Note that all relative class names below assume `\sad_spritit\pg_builder\` prefix, which is omitted for readability. 
+Note that all relative class names below assume `\sad_spirit\pg_builder\` prefix, which is omitted for readability. 
 
 `Node` implements magic `__get()` / `__set()` / `__isset()` methods allowing access to its child nodes as properties. It also implements `__sleep()` and `__wakeup()` serialization helpers to support [caching itself](caching) and magic `__clone()` method that performs deep cloning of child nodes.
 

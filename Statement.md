@@ -4,7 +4,7 @@ Subclasses of `\sad_spirit\pg_builder\Statement` represent the complete SQL stat
 
 ## Class tree
 
-Note that all relative class names below assume `\sad_spritit\pg_builder\` prefix, which is omitted for readability. 
+Note that all relative class names below assume `\sad_spirit\pg_builder\` prefix, which is omitted for readability. 
 
 * [`Node`](Node)
   * `Statement` - Abstract base class for statements. Loosely corresponds to `PreparableStmt` production in PostgreSQL's grammar.
