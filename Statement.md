@@ -4,6 +4,8 @@ Subclasses of `\sad_spirit\pg_builder\Statement` represent the complete SQL stat
 
 ## Class tree
 
+Note that all relative class names below assume `\sad_spritit\pg_builder\` prefix, which is omitted for readability. 
+
 * [`Node`](Node)
   * `Statement` - Abstract base class for statements. Loosely corresponds to `PreparableStmt` production in PostgreSQL's grammar.
     * `Delete` - Represents `DELETE` statement.
@@ -15,8 +17,6 @@ Subclasses of `\sad_spirit\pg_builder\Statement` represent the complete SQL stat
       * `Values` - Represents `VALUES` statement. Note that this can be an independent statement in PostgreSQL, not only a part of `INSERT`.
 
 Child nodes of `Statement`s (representing SQL clauses) are exposed as properties of the relevant objects. Those properties will be writable if a corresponding `setProperty()` method is defined for `$property` and read-only (set only via constructor) otherwise. 
-
-Note that all relative class names below assume `\sad_spritit\pg_builder\` prefix, which is omitted for readability. 
 
 ## `Statement` methods and properties
 
