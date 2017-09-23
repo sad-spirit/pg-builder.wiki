@@ -9,6 +9,7 @@ The package can be used on its own but using it together with [`sad_spirit\pg_wr
 
 ## User guide
 
+* [Overview of package features](overview)
 * [`StatementFactory` helper class](StatementFactory)
 * [`Statement` classes](Statement)
 * [`Node` and `NodeList` base classes](Node)
