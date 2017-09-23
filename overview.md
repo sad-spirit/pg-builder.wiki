@@ -83,7 +83,7 @@ $isTotalRows = 1 === count($select->list)
                    'count' === $select->list[0]->expression->name
                    || (
                        $select->list[0]->expression->name instanceof QualifiedName
-                       && 'count' !== $select->list[0]->expression->name->relation->value)
+                       && 'count' === $select->list[0]->expression->name->relation->value)
                    )
                );
 
