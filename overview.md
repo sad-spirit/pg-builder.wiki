@@ -93,6 +93,11 @@ if (!$isTotalRows) {
 }
 $select->where->and_(/* some criterion that should be both in usual and in count(*) query */);
 ```
+or using `SqlBuilderWalker` this can be done in a bit more readable way
+```PHP
+$isTotalRows = 1 === count($select->list)
+               && 'count(*)' === $select->list[0]->dispatch(new SqlBuilderWalker());
+```
 
 It is sometimes needed to analyze the whole AST rather than a single known part of it: you can use an [instance of `TreeWalker`](walkers) for this. For example, the `ParameterWalker` class of the package processes the query and replaces named parameters `:foo` that are not natively supported by PostgreSQL to native positional parameters and infers the parameters' types from SQL typecasts:
 ```PHP
