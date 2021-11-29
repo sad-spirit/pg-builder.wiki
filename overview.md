@@ -39,7 +39,7 @@ Various clauses of `SELECT` statement are exposed as properties of `$select` obj
 $select->distinct = true;
 $select->list[] = 'baz_source';
 $select->from[0]->leftJoin('someschema.baz')->on = 'foo.baz_id = baz.baz_id';
-$select->where->and_('foo_title ~* $1');
+$select->where->and('foo_title ~* $1');
 ```
 Note that while the above still looks like adding strings to the object, reality is a bit more complex:
 ```PHP
@@ -86,7 +86,7 @@ if (!$isTotalRows) {
     // add some fields to $select->list
     // add some left- or right-join tables
 }
-$select->where->and_(/* some criterion that should be both in usual and in count(*) query */);
+$select->where->and(/* some criterion that should be both in usual and in count(*) query */);
 ```
 or using `SqlBuilderWalker` this can be done in a bit more readable way
 ```PHP
