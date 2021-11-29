@@ -6,43 +6,16 @@
 
 ## Setup methods
 
-* `__construct(Connection $connection = null, Parser $parser = null)` - `$connection` here is an instance of [`Connection`](/sad-spirit/pg-wrapper/wiki/Connection) from `sad_spirit/pg_wrapper` package. If it is provided its properties will be used for configuring instances of `Parser` and `SqlBuilderWalker` created by `StatementFactory`.
-* `getParser(): Parser` - Returns the `Parser` for converting SQL fragments to ASTs. If the parser was not provided to constructor it will be created here, using `Connection` (if available) for setting additional options.
-* `setBuilder(TreeWalker $builder)` - Sets the SQL builder object used by `createFromAST()`
-* `getBuilder(): TreeWalker` - Returns the SQL builder object. If not explicitly set by `setBuilder()`, an instance of `SqlBuilderWalker` with options depending on `Connection` (if available) will be created.
+* `__construct__construct(Parser $parser = null, StatementToStringWalker $builder = null, bool $PDOCompatible = false)`. `StatementToStringWalker` here is an interface implemented by `SqlBuilderWalker`, `$PDOCompatible` flag triggers generating queries targeting PDO rather than native pgsql extension. If `$parser` and `$builder` are not provided, default implementations will be used. There are also two "named constructors":
+  * `StatementFactory::forConnection(\pg_wrapper\Connection $connection): self` - sets up a `StatementFactory` based on properties of native connection; 
+  * `StatementFactory::forPDO(\PDO $pdo): self` - sets up a `StatementFactory` based on properties of PDO connection (and with compatibility enabled).
+* `getParser(): Parser` - Returns the `Parser` for converting SQL fragments to ASTs.
+* `getBuilder(): StatementToStringWalker` - Returns the SQL builder object.
 
-Generally you only need to provide a `Connection` instance to constructor. `StatementFactory` will create `Parser` and `SqlBuilderWalker` itself setting them up the following way:
-* `Parser` will reuse the metadata cache used by `Connection` for caching ASTs.
-* If the `Connection` connects to pre-9.5 server, `Parser` will use pre-9.5 [operator precedence](https://www.postgresql.org/docs/current/static/sql-syntax-lexical.html#SQL-PRECEDENCE) and `SqlBuilderWalker` will add parentheses in compatibility mode, so that generated expressions will behave the same way on all versions on Postgres.
-* If the `Connection` connects to 9.5+ server, `Parser` will use current operator precedence and `SqlBuilderWalker` will only add parentheses needed for running on 9.5+.
+When using a named constructor, the following settings will be configured from connection:
 * `Lexer` instance used by `Parser` will follow server's [`standard_conforming_strings` setting](https://www.postgresql.org/docs/current/static/runtime-config-compatible.html#RUNTIME-CONFIG-COMPATIBLE-VERSION).
-
-Of course, you may want to mix and match and use e.g. `Parser` with current operator precedence but `SqlBuilderWalker` adding parentheses in compatibility mode. In this case you'll have to provide the objects yourself:
-```PHP
-use sad_spirit\pg_builder\StatementFactory,
-    sad_spirit\pg_builder\Parser,
-    sad_spirit\pg_builder\Lexer,
-    sad_spirit\pg_builder\SqlBuilderWalker;
-
-$parser = new Parser(new Lexer());
-$parser->setOperatorPrecedence(Parser::OPERATOR_PRECEDENCE_CURRENT);
-
-$factory = new StatementFactory(null, $parser);
-$factory->setBuilder(new SqlBuilderWalker(array(
-    'parentheses' => SqlBuilderWalker::PARENTHESES_COMPAT
-)));
-
-echo $factory->createFromAST($factory->createFromString(
-    "select j from jsontable where j->>'space' <= j->>'node'"
-))->getSql();
-```
-outputting 
-```SQL
-select j
-from jsontable
-where j ->> 'space' <= (j ->> 'node')
-``` 
-(note the added parentheses).
+* If `client_encoding` is anything except `UTF-8` then `SqlBuilderWalker` will have `escape_unicode` enabled.
+* Additionally, `Parser` will reuse the metadata cache used by `Connection` for caching ASTs.
 
 ## Conversion methods
 

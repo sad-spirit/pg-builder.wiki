@@ -22,10 +22,11 @@ Child nodes of `Statement`s (representing SQL clauses) are exposed as properties
 
 * `$with: nodes\WithClause` - represents a `WITH` clause containing [Common Table Expressions](https://www.postgresql.org/docs/current/static/queries-with.html) attached to a primary statement. Has a corresponding `setWith()` method.
 * `setParser(Parser $parser)` - Sets the [parser instance to use](parsing). If you add a `Parser` to `Statement` then you'll be able to add parts of query as strings that will be parsed automatically.
+* `getParser(): ?Parser` - Returns the parser instance, if available.
 
 It is always possible to add query parts by instantiating the relevant `Node` subclasses manually, but this is very tedious:
 ```PHP
-$select->list[] = new nodes\TargetElement(new nodes\ColumnReference(array('foo', 'bar')), new nodes\Identifier('alias'));
+$select->list[] = new nodes\TargetElement(new nodes\ColumnReference('foo', 'bar'), new nodes\Identifier('alias'));
 ```
 vs
 ```PHP
@@ -72,6 +73,7 @@ echo "Statement of first CTE is " . get_class($select->with[0]->statement);
 
 * `$order: nodes\lists\OrderByList` - `ORDER BY` clause of `SELECT` statement. `OrderByList` is essentially an array containing only instances of `nodes\OrderByElement`.
 * `$limit: nodes\ScalarExpression` - `LIMIT` clause of `SELECT` statement. Has a corresponding `setLimit()` method.
+* `$limitWithTies` - If true, triggers generating SQL standard `FETCH FIRST ... ROWS WITH TIES` clause. Has a corresponding `setLimitWithTies()` method.
 * `$offset: nodes\ScalarExpression` - `OFFSET` clause of `SELECT` statement. Has a corresponding `setOffset()` method.
 * `$locking: nodes\lists\LockList` - Locking clause of `SELECT` statement, consisting of e.g. `FOR UPDATE ...` clauses. `LockList` is essentially an array containing only instances of `nodes\LockingElement`.
 
@@ -83,12 +85,14 @@ echo "Statement of first CTE is " . get_class($select->with[0]->statement);
 
 If these methods are called on a `SELECT` statement that is a part of some larger statement then result will replace the original statement: 
 ```PHP
-use sad_spirit\pg_builder\StatementFactory,
-    sad_spirit\pg_builder\Select;
+use sad_spirit\pg_builder\{
+  StatementFactory,
+  Select
+};
 
 $factory = new StatementFactory();
 
-/* @var $select Select */
+/** @var Select $select */
 $select = $factory->createFromString(
     'select foo.*, bar.* from (select * from foosource) as foo, bar where foo.id = bar.id'
 );
@@ -115,7 +119,7 @@ where foo.id = bar.id
 * `$distinct: bool|nodes\lists\ExpressionList` - `true` here represents `DISTINCT` clause, list of expressions - `DISTINCT ON (...)` clause. Has a corresponding `setDistinct()` clause. `ExpressionList` is essentially an array containing only objects implementing `nodes\ScalarExpression`.
 * `$from: nodes\lists\FromList` - list of tables to select from. `FromList` is essentially an array containing only instances of `nodes\range\FromElement`.
 * `$where: nodes\WhereOrHavingClause` - `WHERE` clause of `SELECT`.
-* `group: nodes\lists\GroupByList` - `GROUP BY` clause of `SELECT`. `GroupByList` is essentially an array containing only objects implementing either `nodes\ScalarExpression` or `nodes\group\GroupByElement` interface.
+* `group: nodes\group\GroupByClause` - `GROUP BY` clause of `SELECT`. `GroupByList` is essentially an array containing only objects implementing either `nodes\ScalarExpression` or `nodes\group\GroupByElement` interface.
 * `$having: nodes\WhereOrHavingClause` - `HAVING` clause of `SELECT`.
 * `$window: nodes\lists\WindowList` - `WINDOW` clause of `SELECT`. `WindowList` is essentially an array containing only instances of `nodes\WindowDefinition`.
 

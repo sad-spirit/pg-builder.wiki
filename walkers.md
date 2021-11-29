@@ -45,12 +45,15 @@ This, of course, misses common table expressions, subselects in various parts of
 
 ## `TreeWalker` interface
 
-`TreeWalker` interface defines methods (69 at the time of this writing) for visiting various subclasses of `Node` that appear in the Abstract Syntax Tree representing the query. It is not necessary to learn these methods' names, as `Node` defines a `dispatch()` method: it is overridden in subclasses to call the method of `TreeWalker` used for processing the current subclass.
+`TreeWalker` interface defines methods (97 at the time of this writing) for visiting various subclasses of `Node` that appear in the Abstract Syntax Tree representing the query. It is not necessary to learn these methods' names, as `Node` defines a `dispatch()` method: it is overridden in subclasses to call the method of `TreeWalker` used for processing the current subclass.
 
-The package contains the following implementations of `TreeWalker`
+The package contains one child interface of `TreeWalker`
+* `StatementToStringWalker` - Adds explicit string return type hints to methods accepting `Statement` instances, so that `StatementFactory::createFromAST()` will work as expected.
+
+and the following `TreeWalker` implementations: 
 * `BlankWalker` - A convenience class for creating `TreeWalker` implementations. Its methods only do dispatch to child nodes of the current node.
   * `ParameterWalker` - A tree walker that extracts information about parameters' types and replaces named parameters with positional ones.
-* `SqlBuilderWalker` - A tree walker that generates SQL from abstract syntax tree.
+* `SqlBuilderWalker` (implementing `StatementToStringWalker`) - A tree walker that generates SQL from abstract syntax tree.
 
 > Note: It is not recommended to directly implement `TreeWalker`, as new methods may be added to it once new syntax of Postgres is supported.
 > Create a subclass of `BlankWalker` instead.
@@ -60,9 +63,11 @@ The package contains the following implementations of `TreeWalker`
 The above implementation can be redone using `BlankWalker` with the added benefit that it will handle instances of `RelationReference` appearing anywhere in the query:
 
 ```PHP
-use sad_spirit\pg_builder\StatementFactory,
-    sad_spirit\pg_builder\BlankWalker,
-    sad_spirit\pg_builder\nodes\range\RelationReference;
+use sad_spirit\pg_builder\{
+    StatementFactory,
+    BlankWalker
+};
+use sad_spirit\pg_builder\nodes\range\RelationReference;
 
 class TableWalker extends BlankWalker
 {
@@ -98,18 +103,20 @@ Using named parameters like `:foo` instead of standard PostgreSQL's positional `
 Also, having the means to extract type info directly from query allows us to specify it only once and make it available both to Postgres and to PHP code.
 
 ```PHP
-use sad_spirit\pg_builder\StatementFactory,
-    sad_spirit\pg_builder\converters\ParserAwareTypeConverterFactory,
-    sad_spirit\pg_wrapper\Connection;
+use sad_spirit\pg_builder\{
+    StatementFactory,
+    converters\ParserAwareTypeConverterFactory
+};
+use sad_spirit\pg_wrapper\Connection;
 
 $connection = new Connection('host=localhost user=postgres dbname=postgres');
-$factory    = new StatementFactory($connection);
+$factory    = StatementFactory::forConnection($connection);
 $connection->setTypeConverterFactory(new ParserAwareTypeConverterFactory($factory->getParser()));
 
 $native = $factory->createFromAST($factory->createFromString(
     'select typname from pg_catalog.pg_type where oid = any(:oid::integer[]) order by typname'
 ));
-$result = $native->executeParams($connection, array('oid' => array(21, 23)));
+$result = $native->executeParams($connection, ['oid' => [21, 23]]);
 var_dump($result->fetchColumn('typname'));
 ```
 outputs
@@ -130,4 +137,6 @@ SQL this class generates is intended to be somewhat human-readable, so it tries 
 * `'indent'` - string used to indent parts of query, defaults to four spaces.
 * `'linebreak'` - string used to separate lines, defaults to `"\n"`.
 * `'wrap'` - try to keep lines shorter than this, defaults to 120.
-* `'parentheses'` - one of `SqlBuilderWalker::PARENTHESES_CURRENT` (the default) or `SqlBuilderWalker::PARENTHESES_COMPAT`. In the former mode only parentheses that are needed for Postgres 9.5+ are added, somewhat increasing readability, in the latter parentheses are liberally added to expressions so that generated queries can run on any version of Postgres. See [the example in section dealing with `StatementFactory`](StatementFactory#setup-methods).
+* `'escape_unicode'` - if set to true, non-ASCII characters in string constants and identifiers will be represented by Unicode escape sequences.
+
+It also has an `enablePDOPrepareCompatibility(bool $enable): void` method that triggers escaping of operators containing a question mark. This method is called automatically by `StatementFactory` if needed for PDO compatibility.

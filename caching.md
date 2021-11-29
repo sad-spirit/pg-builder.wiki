@@ -13,13 +13,14 @@ ASTs will be stored in cache under keys having `parsetree-` prefix.
 ## Caching of complete queries
 
 You can also cache the results of query building process represented by `NativeStatement`. This should be done manually along the following lines
+
 ```PHP
 // You need to know the structure of query beforehand to create a cache key
-$queryParts = array(
+$queryParts = [
     'base' => 'baseQueryId'
     'foo'  => '...',
     'bar'  => '...'
-);
+];
 
 $cacheKey   = 'query-' . md5(serialize($queryParts));
 $cacheItem  = $cache->getItem($cacheKey);
@@ -30,7 +31,7 @@ if ($cacheItem->isHit()) {
     $ast = createBaseQuery($queryParts['base']);
     if (!empty($queryParts['foo'])) {
         $ast->list[] = 'foo.*'
-        $ast->from[0]->join('foo')->using = array('foo_id');
+        $ast->from[0]->join('foo')->using = ['foo_id'];
     }
     if (!empty($queryParts['bar'])) {
         // ...
@@ -45,11 +46,12 @@ if ($cacheItem->isHit()) {
 
 
 > Note: caching of whole statements makes sense if you use parameters. If you just build query with constants caching won't help much
+
 ```PHP
 // This is OK:
 $ast->where->and('foo_id = any(:id::integer[])');
 // ...sometime later...
-$query->executeParams($connection, array('id' => $id));
+$query->executeParams($connection, ['id' => $id]);
 
 
 // This is not OK:

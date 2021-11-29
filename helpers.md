@@ -18,12 +18,14 @@ This is an abstract base class for elements appearing in `FROM` and similar SQL 
 
 If these methods are called on an element that is a part of AST then result will replace the original element:
 ```PHP
-use sad_spirit\pg_builder\StatementFactory,
-    sad_spirit\pg_builder\Select;
+use sad_spirit\pg_builder\{
+    StatementFactory,
+    Select
+};
 
 $factory = new StatementFactory();
 
-/* @var $select Select */
+/** @var Select $select */
 $select = $factory->createFromString(
     'select foo.*, bar.* from foo, bar where foo.id = bar.id'
 );
@@ -43,26 +45,28 @@ where foo.id = bar.id
 This is a wrapper around an object implementing `nodes\ScalarExpression` that represents the `WHERE` condition of `SELECT` / `UPDATE` / `DELETE` or `HAVING` condition of `SELECT`. It contains methods for combining parts of the condition with logical `AND` and `OR` operators.
 
 * `$condition: nodes\ScalarExpression` - An actual condition, this has a corresponding `setCondition()` method and can be replaced completely.
-* `and_(string|nodes\ScalarExpression|nodes\WhereOrHavingClause $condition): $this` - Adds a condition to the clause using `AND` operator.
-* `or_(string|nodes\ScalarExpression|nodes\WhereOrHavingClause $condition): $this` - Adds a condition to the clause using `OR` operator.
+* `and(string|nodes\ScalarExpression|nodes\WhereOrHavingClause $condition): $this` - Adds a condition to the clause using `AND` operator.
+* `or(string|nodes\ScalarExpression|nodes\WhereOrHavingClause $condition): $this` - Adds a condition to the clause using `OR` operator.
 * `nested(string|nodes\ScalarExpression|nodes\WhereOrHavingClause $condition): nodes\WhereOrHavingClause` - Helper method for creating nested conditions. Basically this allows adding parentheses to logical expressions.
 
 ```PHP
-use sad_spirit\pg_builder\StatementFactory,
-    sad_spirit\pg_builder\Select;
+use sad_spirit\pg_builder\{
+    StatementFactory,
+    Select
+};
 
 $factory = new StatementFactory();
 
-/* @var $select Select */
+/** @var Select $select */
 $select = $factory->createFromString(
     'select * from foo'
 );
 
-$select->where->and_('foo_one = 1 and foo_two = 2');
-$select->where->or_("foo_title ~ 'foo'");
-$select->where->and_(
+$select->where->and('foo_one = 1 and foo_two = 2');
+$select->where->or("foo_title ~ 'foo'");
+$select->where->and(
     $select->where->nested("foo_pubdate > 'yesterday'")
-        ->or_("foo_important")
+        ->or("foo_important")
 );
 
 echo $factory->createFromAST($select)->getSql();

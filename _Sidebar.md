@@ -6,7 +6,7 @@
 
 * [`StatementFactory` class](StatementFactory)
 * [`Statement` classes](Statement)
-* [`Node` and `NodeList` base classes](Node)
+* [`Node` and `NodeList` interfaces](Node)
 * [Helper methods](helpers)
 * [Parsing SQL](parsing)
 * [Modifying AST and building SQL](walkers)

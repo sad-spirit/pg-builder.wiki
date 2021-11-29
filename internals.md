@@ -6,15 +6,14 @@ The SQL string is first processed by `Lexer` and converted to `TokenStream` obje
 
 This class is based on flex lexer defined in `src/backend/parser/scan.l` file of Postgres sources.  
 
-Differences from Postgres lexer: no support for Unicode escapes.
-
 ## `Token` class
 
 This class represents a token and has knowledge of its type, value and position in input string. It implements a `matches()` method that checks whether token's type and/or value matches the given values. 
 
 ## `TokenStream`
 
-This is a stream of `Token`s. The class allows forward movement with `next()` and `skip()`, lookahead with `look()`, matching of the current token(s) with `matches()`, `matchesSequence()` and `expect()`.
+This is a stream of `Token`s. The class allows forward movement with `next()` and `skip()`, lookahead with `look()`, matching of the current token(s) with `matches()` and `expect()`.
+There are also slightly optimized wrappers for most common `matches()` cases: `matchesKeyword()`, `matchesSpecialChar()`, `matchesAnyType()`, `matchesKeywordSequence()`.
 
 
 `Token` and `TokenStream` implement magic `__toString()` method allowing easy debug output:

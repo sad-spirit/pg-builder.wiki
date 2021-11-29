@@ -10,13 +10,14 @@ $select = $factory->select('foo_id as id, foo_title, foo_description');
 $select->from[] = 'foo';
 ```
 What's unfamiliar to them is that we are passing the list of columns as string instead of the usual array. The [resultant `$select`](Statement), however, won't contain that string, it will contain several [`Node`s](Node) representing target fields (and relations in `FROM`). Those can also be created manually
+
 ```PHP
-$select = new Select(new TargetList(array(
-    new TargetElement(new ColumnReference(array('foo_id')), new Identifier('id')),
-    new TargetElement(new ColumnReference(array('foo_title'))),
-    new TargetElement(new ColumnReference(array('foo_description')))
-)));
-$select->from[] = new RelationReference(new QualifiedName(array('foo')));
+$select = new Select(new TargetList([
+    new TargetElement(new ColumnReference('foo_id'), new Identifier('id')),
+    new TargetElement(new ColumnReference('foo_title')),
+    new TargetElement(new ColumnReference('foo_description'))
+]));
+$select->from[] = new RelationReference(new QualifiedName('foo'));
 ```
 and that is the second way to start building a query. However it is extremely verbose and you are unlikely to use it very often, if ever. The code that allows us to add query parts as strings but have a tree representing the query as a result is a [reimplementation of PostgreSQL's parser](parsing). 
 
@@ -79,13 +80,7 @@ somewhere in you script to build a query for total number of rows (e.g. for pagi
 ```PHP
 $isTotalRows = 1 === count($select->list)
                && $select->list[0]->expression instanceof FunctionExpression
-               && (
-                   'count' === $select->list[0]->expression->name
-                   || (
-                       $select->list[0]->expression->name instanceof QualifiedName
-                       && 'count' === $select->list[0]->expression->name->relation->value)
-                   )
-               );
+               && 'count' === $select->list[0]->expression->name->relation->value);
 
 if (!$isTotalRows) {
     // add some fields to $select->list
@@ -106,8 +101,9 @@ $native = $factory->createFromAST($factory->createFromString(
 ));
 ```
 after which you can simply write (if [using `pg_wrapper`](queries))
+
 ```PHP
-$native->executeParams($connection, array('id' => array(1, 2, 3)));
+$native->executeParams($connection, ['id' => [1, 2, 3]]);
 ```
 as `$native` has knowledge about mapping of named parameter `:id` to `$1` and about its type. This is another difference from usual query builders where you need to specify the type of a parameter once for the builder and second time for the database.
 
