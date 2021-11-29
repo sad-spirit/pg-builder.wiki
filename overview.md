@@ -114,4 +114,4 @@ This is as simple as (if using `StatementFactory`)
 $native = $factory->createFromAST($select);
 ```
 
-Under the hood this uses another implementation of `TreeWalker`: `SqlBuilderWalker`. This class together with `Parser` have some knobs to tune the output for pre-9.5 and 9.5+ versions of Postgres with regards to changes in [operator precedence](https://www.postgresql.org/docs/current/static/sql-syntax-lexical.html#SQL-PRECEDENCE).
+Under the hood this uses another implementation of `TreeWalker`: `SqlBuilderWalker`.
