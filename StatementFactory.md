@@ -6,7 +6,7 @@
 
 ## Setup methods
 
-* `__construct__construct(Parser $parser = null, StatementToStringWalker $builder = null, bool $PDOCompatible = false)`. `StatementToStringWalker` here is an interface implemented by `SqlBuilderWalker`, `$PDOCompatible` flag triggers generating queries targeting PDO rather than native pgsql extension. If `$parser` and `$builder` are not provided, default implementations will be used. There are also two "named constructors":
+* `__construct(Parser $parser = null, StatementToStringWalker $builder = null, bool $PDOCompatible = false)`. `StatementToStringWalker` here is an interface implemented by `SqlBuilderWalker`, `$PDOCompatible` flag triggers generating queries targeting PDO rather than native pgsql extension. If `$parser` and `$builder` are not provided, default implementations will be used. There are also two "named constructors":
   * `StatementFactory::forConnection(\pg_wrapper\Connection $connection): self` - sets up a `StatementFactory` based on properties of native connection; 
   * `StatementFactory::forPDO(\PDO $pdo): self` - sets up a `StatementFactory` based on properties of PDO connection (and with compatibility enabled).
 * `getParser(): Parser` - Returns the `Parser` for converting SQL fragments to ASTs.
