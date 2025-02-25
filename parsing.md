@@ -1,5 +1,8 @@
 # Parsing the SQL
 
+> [!WARNING]
+> These docs are outdated and are no longer maintained. The manual is now on [pg-builder.readthedocs.io](https://pg-builder.readthedocs.io/)
+
 Parsing is done by `\sad_spirit\pg_builder\Parser` class backed by `\sad_spirit\pg_builder\Lexer`. The latter splits the SQL string into tokens, the former goes over the tokens building the Abstract Syntax Tree. This section deals with using these classes, there is also one dealing with [implementation details](internals).
 
 ## `Lexer` class

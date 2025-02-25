@@ -1,5 +1,8 @@
 # `Node` and `NodeList` interfaces
 
+> [!WARNING]
+> These docs are outdated and are no longer maintained. The manual is now on [pg-builder.readthedocs.io](https://pg-builder.readthedocs.io/)
+
 `\sad_spirit\pg_builder\Node` is an interface implemented by all AST nodes. Its descendant `\sad_spirit\pg_builder\NodeList` is a interface for nodes representing lists in SQL expressions (e.g. list of columns returned by a `SELECT` or list of tables in `FROM`).
 
 Note that all relative class and interface names below assume `\sad_spirit\pg_builder\` prefix, which is omitted for readability.

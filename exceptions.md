@@ -1,5 +1,8 @@
 # Exception classes
 
+> [!WARNING]
+> These docs are outdated and are no longer maintained. The manual is now on [pg-builder.readthedocs.io](https://pg-builder.readthedocs.io/)
+
 The package contains base exception interface `\sad_spirit\pg_builder\Exception` and several specialized exception classes that extend [SPL Exception classes](http://php.net/manual/en/spl.exceptions.php) and implement this interface. Therefore all exceptions thrown in `pg_builder` can be caught with
 ```PHP
 try {

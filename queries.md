@@ -1,5 +1,8 @@
 # Running the built queries, integration with [`pg_wrapper`](/sad-spirit/pg-wrapper)
 
+> [!WARNING]
+> These docs are outdated and are no longer maintained. The manual is now on [pg-builder.readthedocs.io](https://pg-builder.readthedocs.io/)
+
 While `pg_builder` can be used on its own, the main goal of building an SQL statement is to eventually execute it on the database server. `pg_wrapper` package provides a means to execute queries and to convert PHP variables to Postgres representation. `pg_builder` on the other hand is able to infer a proper database type for such conversions directly from SQL.
 
 ## `converters\ParserAwareTypeConverterFactory` class

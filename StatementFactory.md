@@ -1,5 +1,8 @@
 # `StatementFactory` helper class
 
+> [!WARNING]
+> These docs are outdated and are no longer maintained. The manual is now on [pg-builder.readthedocs.io](https://pg-builder.readthedocs.io/)
+
 `sad_spirit\pg_builder\StatementFactory` is, as its name implies, a class that is used for creating statements. It also takes care of properly configuring objects needed to create these statements based on current PostgreSQL connection, if one is available.
 
 

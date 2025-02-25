@@ -1,5 +1,8 @@
 # Overview of package features
 
+> [!WARNING]
+> These docs are outdated and are no longer maintained. The manual is now on [pg-builder.readthedocs.io](https://pg-builder.readthedocs.io/)
+
 Going from SQL to Abstract Syntax Tree and back again. This section deals only with `SELECT` statements, working with other statements will be mostly identical. 
 
 ## Start building a query

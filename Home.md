@@ -1,4 +1,8 @@
 # sad_spirit\pg_builder
+
+> [!WARNING]
+> These docs are outdated and are no longer maintained. The manual is now on [pg-builder.readthedocs.io](https://pg-builder.readthedocs.io/)
+
 This is a query builder for Postgres backed by a partial PHP reimplementation of PostgreSQL's own query parser. All syntax available for `SELECT` (and `VALUES`), `INSERT`, `UPDATE`, and `DELETE` queries in Postgres 14 is supported with minor omissions. Highlights:
 * Query is represented by an Abstract Syntax Tree consisting of `Node`s. This is quite similar to what Postgres does internally.
 * When building a query, it is possible to start with manually written SQL and work from there. 

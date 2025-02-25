@@ -1,5 +1,8 @@
 # Parser implementation
 
+> [!WARNING]
+> These docs are outdated and are no longer maintained. The manual is now on [pg-builder.readthedocs.io](https://pg-builder.readthedocs.io/)
+
 The SQL string is first processed by `Lexer` and converted to `TokenStream` object aggregating `Token` instances. `Parser` then goes over that stream and builds the Abstract Syntax Tree of `Node`s.
 
 ## `Lexer` class

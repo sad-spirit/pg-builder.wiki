@@ -1,5 +1,8 @@
 # Modifying AST and building SQL
 
+> [!WARNING]
+> These docs are outdated and are no longer maintained. The manual is now on [pg-builder.readthedocs.io](https://pg-builder.readthedocs.io/)
+
 The query is represented as a tree of `Node`s so it isn't difficult to write naïve functions for working with said tree
 ```PHP
 use sad_spirit\pg_builder\StatementFactory;

@@ -1,5 +1,8 @@
 # `Statement` classes
 
+> [!WARNING]
+> These docs are outdated and are no longer maintained. The manual is now on [pg-builder.readthedocs.io](https://pg-builder.readthedocs.io/)
+
 Subclasses of `\sad_spirit\pg_builder\Statement` represent the complete SQL statements.
 
 ## Class tree

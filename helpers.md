@@ -1,5 +1,8 @@
 # Helper methods for building queries
 
+> [!WARNING]
+> These docs are outdated and are no longer maintained. The manual is now on [pg-builder.readthedocs.io](https://pg-builder.readthedocs.io/)
+
 Most of the `Node` subclasses don't add new API except for declaring properties and sometimes setter methods for those. The few `Node` subclasses that have extra methods are described here.
 
 ## `SelectCommon`

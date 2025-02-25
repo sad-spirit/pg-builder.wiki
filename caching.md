@@ -1,5 +1,8 @@
 # Caching options
 
+> [!WARNING]
+> These docs are outdated and are no longer maintained. The manual is now on [pg-builder.readthedocs.io](https://pg-builder.readthedocs.io/)
+
 Parsing and building of queries is not a fast operation so it is *highly recommended* to use cache in production. Package classes like `Node` and `NativeStatement` are designed with serialization in mind and implement the magic `__sleep()` and `__wakeup()` methods.
 
 ## Caching of parsing results
